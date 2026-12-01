@@ -27,7 +27,7 @@ function doPost(e) {
   if (!msg || !msg.text) return;
 
   const chatId = msg.chat.id;
-  props.setProperty('CHAT_ID', String(chatId)); // recuerda a quién mandarle el resumen
+  props.setProperty('CHAT_ID', String(chatId));
 
   if (msg.text === '/resumen') {
     enviar(chatId, armarResumen(0));
@@ -41,7 +41,7 @@ function doPost(e) {
   const monto = parseFloat(partes[0]);
 
   if (isNaN(monto)) {
-    enviar(chatId, '❌ Escribí el monto primero. Ej: 500 almuerzo');
+    enviar(chatId, 'Escribí el monto primero. Ej: 500 almuerzo');
     return;
   }
 
@@ -51,7 +51,7 @@ function doPost(e) {
   const hoja = SpreadsheetApp.openById(SHEET_ID).getSheets()[0];
   hoja.appendRow([new Date(), monto, categoria, descripcion]);
 
-  enviar(chatId, '✅ $' + monto + ' en ' + categoria);
+  enviar(chatId, '$' + monto + ' en ' + categoria);
 }
 
 function detectarCategoria(texto) {
@@ -76,7 +76,7 @@ function configurarWebhook() {
   Logger.log(r.getContentText());
 }
 
-// Arma el texto del resumen de un mes. offset 0 = este mes, -1 = el mes pasado
+// Arma el texto del resumen de un mes.
 function armarResumen(offset) {
   const hoy = new Date();
   const inicio = new Date(hoy.getFullYear(), hoy.getMonth() + offset, 1);
@@ -108,7 +108,7 @@ function resumenMensual() {
   if (chatId) enviar(chatId, armarResumen(-1));
 }
 
-// Ejecutala UNA vez a mano para crear el trigger
+// Ejecutala una vez a mano para crear el trigger
 function crearTrigger() {
   ScriptApp.newTrigger('resumenMensual').timeBased().onMonthDay(1).atHour(9).create();
 }
@@ -150,7 +150,7 @@ function listarModelos() {
     .forEach(m => Logger.log(m.name));
 }
 
-// Borra la última fila de la planilla (si no es el encabezado)
+// Borra la última fila de la planilla.
 function borrarUltimo() {
   const hoja = SpreadsheetApp.openById(SHEET_ID).getSheets()[0];
   const ultima = hoja.getLastRow();
